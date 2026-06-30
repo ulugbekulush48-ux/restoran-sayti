@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head> 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Restorani</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="a">
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="#bosh-sahifa" class="logo">Premium Restorani</a>
+        <div class="nav-links">
+          <a href="#bosh-sahifa">Bosh sahifa</a>
+          <a href="#biz-haqimizda">Biz haqimizda</a>
+          <a href="#menyu">Menyu</a>
+          <a href="#" class="admin-btn" onclick="ochContact(); return false;">Aloqa</a>
+          <a href="#" class="admin-btn" onclick="showAdmin(); return false;">Admin</a>
+        </div>
+        <button class="mobile-toggle" onclick="toggleMenu()">Menyu</button>
+      </div>
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="#bosh-sahifa" onclick="toggleMenu()">Bosh sahifa</a>
+        <a href="#biz-haqimizda" onclick="toggleMenu()">Biz haqimizda</a>
+        <a href="#menyu" onclick="toggleMenu()">Menyu</a>
+        <a href="#" onclick="ochContact(); toggleMenu(); return false;">Aloqa</a>
+        <a href="#" onclick="showAdmin(); toggleMenu(); return false;">Admin</a>
+      </div>
+    </nav>
+
+    <section class="hero" id="bosh-sahifa">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Mazali Taomlar, Uydagi Muhit</h1>
+        <p>Premium restorani 2010-yildan buyon mehmonlarimizga eng sara va shohona taomlarni taqdim etib kelmoqda. Yangi va sifatli mahsulotlar — bizning oliy tamoyilimizdir.</p>
+        <div class="hero-btns">
+          <a href="#menyu" class="btn-primary">Buyurtma berish</a>
+          <a href="#" class="btn-secondary" onclick="ochContact(); return false;">Aloqa</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="biz-haqimizda">
+      <div class="container">
+        <h2 class="section-title center">Biz Haqimizda</h2>
+        <div class="about-grid">
+          <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600" alt="Restoran">
+          </div>
+          <div class="about-text">
+            <p>Premium restorani 2010-yildan buyon mehmonlarimizga eng mazali taomlarni taqdim etib kelmoqda. Bizning professional oshpazlarimiz har bir taomni o'zgacha mehr bilan tayyorlaydilar.</p>
+            <p >Keling, bizning katta oilamizning bir qismiga aylaning va unutilmas lahzalarni boshdan kechiring!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menyu">
+      <div class="container">
+        <h2 class="section-title center">Bizning Menyu</h2>
+        <div class="menu-grid" id="public-menu-grid"></div>
+      </div>
+    </section>
+
+    <section class="section contact-section">
+      <div class="container">
+        <h2 class="section-title center">Biz Bilan Bog'laning</h2>
+        <div class="contact-horizontal-grid">
+          <div class="contact-card-item">
+            <h4>Manzil</h4>
+            <p>Toshkent sh., Mirzo Ulug'bek ko'chasi, 22-uy</p>
+          </div>
+          <div class="contact-card-item">
+            <h4>Telefon</h4>
+            <p>+998 93 633 33 63</p>
+          </div>
+          <div class="contact-card-item">
+            <h4>Ish Vaqti</h4>
+            <p>Har kuni: 10:00 - 23:00</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="c" style="display: none; padding-top: 100px; min-height: 100vh; background: var(--color-light);">
+    <div class="standalone-contact-box">
+      <div class="contact-box-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h3>To'g'ridan-to'g'ri Aloqa</h3>
+          <p>Savollaringiz yoki takliflaringiz bormi? Quyidagi formani to'ldiring.</p>
+        </div>
+        <button onclick="yopContact()" style="background: #475569; color: white; padding: 10px 20px; border-radius: 6px; font-weight: 600;">Orqaga qaytish</button>
+      </div>
+      <form class="contact-form" onsubmit="alert('Xabaringiz muvaffaqiyatli yuborildi!'); yopContact(); return false;">
+        <div class="form-row">
+          <input type="text" placeholder="Ismingiz" required>
+          <input type="email" placeholder="Email manzilingiz" required>
+        </div>
+        <input type="number" placeholder="Telefon raqamingiz" required>
+        <textarea placeholder="Xabaringiz yoki buyurtma tafsilotlari..." rows="5" required></textarea>
+        <button type="submit" class="btn-submit">Xabarni Yuborish</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="admin-view" style="display: none;">
+    
+    <div class="login-container" id="login-screen">
+      <div class="login-box">
+        <h2>Admin Kirish</h2>
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>Foydalanuvchi nomi</label>
+            <input type="text" id="username" required>
+          </div>
+          <div class="form-group">
+            <label>Parol</label>
+            <input type="password" id="password" required>
+          </div>
+          <p class="error-text" id="login-error" style="display: none; color: red;">Foydalanuvchi nomi yoki parol noto'g'ri</p>
+          <button type="submit" class="btn-login">Kirish</button>
+        </form>
+        <a href="#" class="btn-back-site" onclick="logout(); return false;">Saytga qaytish</a>
+      </div>
+    </div>
+
+    <div class="admin-panel-container" id="admin-panel" style="display: none;">
+      <div class="admin-header-bar">
+        <h1>Admin Panel</h1>
+        <div>
+          <button class="btn-return" onclick="logout()">Saytga qaytish</button>
+        </div>
+      </div>
+
+      <div class="admin-content-wrapper" style="padding-top: 100px;">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h2 id="admin-form-title">Yangi Taom Qo'shish</h2>
+            <span id="admin-mode-indicator" style="display:none; background:#e67e22; color:white; padding:4px 8px; border-radius:4px; font-size:12px;">Tahrirlash rejimi</span>
+          </div>
+          <form class="admin-form" onsubmit="handleAddFood(event)">
+            <input type="hidden" id="food-edit-id" value="">
+            
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Taom nomi</label>
+                <input type="text" id="food-name" required>
+              </div>
+              <div class="form-group">
+                <label>Narx (so'm)</label>
+                <input type="text" id="food-price" placeholder="Masalan: 85,000" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Ta'rif / Tarkibi</label>
+              <textarea id="food-desc" required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Rasm URL manzili</label>
+              <input type="text" id="food-image" value="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400">
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button type="submit" class="btn-add" id="submit-food-btn">Qo'shish</button>
+              <button type="button" id="cancel-edit-btn" onclick="resetAdminForm()" style="display:none; background:#95a5a6; color:white; padding:12px 24px; border-radius:8px; font-weight:600; border:none; cursor:pointer;">Bekor qilish</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h2>Menyu Boshqaruvi</h2>
+          </div>
+          <div class="table-wrapper">
+            <table class="menu-table">
+              <thead>
+                <tr>
+                  <th>Rasm</th>
+                  <th>Nomi</th>
+                  <th>Tarkibi</th>
+                  <th>Narx</th>
+                  <th>Amallar</th>
+                </tr>
+              </thead>
+              <tbody id="admin-menu-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
